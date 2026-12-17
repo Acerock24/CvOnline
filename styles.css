@@ -398,39 +398,87 @@ body {
   }
 }
 
-/* Estilos para imprimir / guardar en PDF la cara visible */
+/* Estilos para imprimir / guardar en PDF en 1 sola página */
 @media print {
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+
+  html,
   body {
-    background-color: #FFFFFF;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     padding: 0;
+    background-color: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overflow: hidden;
   }
+
   .action-bar {
-    display: none;
+    display: none !important;
   }
+
   .cv-scene {
+    max-width: 100%;
+    margin: 0;
     perspective: none;
   }
+
   .cv-card {
     transform: none !important;
     transition: none;
   }
-  .cv-container {
-    max-width: 100%;
-    box-shadow: none;
-    border-radius: 0;
-  }
+
   .cv-card:not(.is-flipped) .cv-back {
-    display: none;
+    display: none !important;
   }
+
   .cv-card.is-flipped .cv-front {
-    display: none;
+    display: none !important;
   }
+
   .cv-card.is-flipped .cv-back {
     position: static;
     transform: none;
   }
-  @page {
-    size: letter;
-    margin: 0;
+
+  /* Ajusta la altura exacta al papel Carta y evita saltos de página */
+  .cv-container {
+    width: 100%;
+    height: 279mm;
+    max-height: 279mm;
+    box-shadow: none;
+    border-radius: 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Compacta ligeramente los rellenos solo al imprimir */
+  .sidebar {
+    padding: 20px 18px;
+  }
+
+  .photo-frame {
+    margin-bottom: 14px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 12px;
+  }
+
+  .main-content {
+    padding: 24px 28px;
+    gap: 12px;
+  }
+
+  .header {
+    padding-bottom: 12px;
+  }
+
+  .focus-box {
+    padding: 10px 14px;
   }
 }
